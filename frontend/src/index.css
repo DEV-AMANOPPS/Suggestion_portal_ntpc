@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-body text-ntpc-900 bg-slate-50 antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Poppins', sans-serif;
+}
+
+.input {
+  @apply w-full px-3 py-2.5 rounded-lg border-2 border-slate-200 text-sm text-slate-900 focus:border-gold-500 focus:ring-1 focus:ring-gold-400 outline-none transition-colors bg-white;
+}
+
+::selection {
+  background: #ffb81c;
+  color: #001a33;
+}
+
+:focus-visible {
+  outline: 2px solid #ffb81c;
+  outline-offset: 2px;
+}
+
+/* Signature element: power transmission status tracker */
+.pylon-track {
+  position: relative;
+}
+.pylon-track::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    #e5e7eb,
+    #e5e7eb 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  z-index: 0;
+}
+.pylon-track .pylon-fill {
+  position: absolute;
+  top: 15px;
+  left: 24px;
+  height: 2px;
+  background: #ffb81c;
+  z-index: 1;
+  transition: width 0.5s ease;
+}
+
+/* Reusable glass effect for professional look */
+.glass {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* Hero utilities */
+.hero-cta:focus {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+@media (min-width: 768px) {
+  .glass {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 999px;
+}
