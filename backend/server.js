@@ -13,14 +13,14 @@ const authRoutes = require("./routes/authRoutes");
 const suggestionRoutes = require("./routes/suggestionRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 
-connectDB();
+
 
 const app = express();
 
 app.use(helmet());
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "https://suggestion-portal-ntpc.vercel.app/",
+    origin: process.env.CLIENT_URL || "https://suggestion-portal-ntpc.vercel.app",
     credentials: true,
   })
 );
@@ -47,5 +47,9 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
+  console.log("CLIENT_URL =", process.env.CLIENT_URL);
+  console.log("NODE_ENV =", process.env.NODE_ENV);
+
   console.log(`Server running in ${process.env.NODE_ENV || "development"} mode on port ${PORT}`);
+  connectDB();
 });
